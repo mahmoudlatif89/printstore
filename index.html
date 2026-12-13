@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print Store — طباعة على الطلب</title>
+<meta name="description" content="بنطبع التصميم أو الصورة اللي تبعتها على هودي وسويت شيرت ومجات وشنط قماش وفوانيس رمضان. اطلب على واتساب 01288367357.">
+<meta name="theme-color" content="#faf5ee">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Print Store — طباعة على الطلب">
+<meta property="og:description" content="هودي، سويت شيرت، مجات، شنط قماش وفوانيس رمضان. اطلب على واتساب.">
+<meta property="og:image" content="tote-dramatic.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23241b16'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23faf5ee' text-anchor='middle'%3EPS%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#241b16;
+    --muted:#6b5b52;
+    --line:#e7ddd0;
+    --paper:#faf5ee;
+    --card:#ffffff;
+    --accent:#0f7a3d;
+    --accent-dark:#0b5f2f;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Geeza Pro",system-ui,-apple-system,Arial,sans-serif;
+    line-height:1.7;
+    font-size:17px;
+    padding-bottom:0;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:0 18px}
+  a{color:inherit}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    background:var(--accent);color:#fff;text-decoration:none;
+    font-weight:700;font-size:18px;line-height:1;
+    padding:17px 26px;border-radius:999px;
+    box-shadow:0 6px 18px rgba(15,122,61,.22);
+    transition:background .15s ease;
+  }
+  .btn:hover{background:var(--accent-dark)}
+  .btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  .btn svg{flex:none}
+
+  /* header */
+  .top{border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
+  .brand{display:flex;flex-direction:column;line-height:1.2}
+  .brand strong{font-family:Georgia,"Times New Roman",serif;font-size:22px;font-weight:600;letter-spacing:.2px}
+  .brand span{font-size:13px;color:var(--muted)}
+  .top a.tel{font-size:14px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+  .top a.tel:hover{color:var(--ink)}
+
+  /* hero */
+  .hero{padding:34px 0 10px}
+  .hero h1{font-size:30px;line-height:1.35;margin:0 0 14px;font-weight:700;letter-spacing:-.2px}
+  .hero p{margin:0 0 24px;color:var(--muted);font-size:17px;max-width:34em}
+  .hero .btn{width:100%}
+  @media (min-width:640px){
+    .hero{padding:52px 0 14px}
+    .hero h1{font-size:40px}
+    .hero .btn{width:auto}
+  }
+
+  /* gallery */
+  .gallery{padding:26px 0 6px}
+  .gallery figure{margin:0;display:grid;gap:12px;grid-template-columns:1fr}
+  .gallery img{width:100%;height:auto;display:block;border-radius:var(--radius);background:#efe7dc}
+  .gallery figcaption{color:var(--muted);font-size:14px;margin-top:10px}
+  @media (min-width:640px){
+    .gallery figure{grid-template-columns:1fr 1fr;gap:16px}
+    .gallery figure img{border-radius:22px}
+  }
+
+  /* sections */
+  section{padding:34px 0}
+  .eyebrow{margin:0 0 6px;color:var(--muted);font-size:14px}
+  h2{font-size:24px;margin:0 0 18px;font-weight:700;letter-spacing:-.2px}
+  @media (min-width:640px){h2{font-size:28px}}
+
+  /* prices */
+  .prices{display:grid;gap:12px;grid-template-columns:1fr}
+  @media (min-width:560px){.prices{grid-template-columns:1fr 1fr}}
+  .price{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 20px;display:flex;align-items:baseline;justify-content:space-between;gap:14px;
+  }
+  .price .name{font-weight:700;font-size:18px}
+  .price .note{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:2px}
+  .price .amount{font-weight:700;font-size:19px;color:var(--accent);white-space:nowrap}
+  .price .amount small{font-size:14px;font-weight:600}
+
+  /* chips */
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+  .chips li{
+    background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:9px 16px;font-size:15px;
+  }
+  .hint{margin:16px 0 0;color:var(--muted);font-size:15px}
+
+  /* steps */
+  .steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:s}
+  .steps li{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+  .steps li::before{
+    counter-increment:s;content:counter(s);
+    flex:none;width:30px;height:30px;border-radius:50%;
+    background:var(--paper);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:15px;color:var(--muted);
+  }
+
+  /* closing */
+  .closing{border-top:1px solid var(--line);padding:34px 0 40px;text-align:center}
+  .closing .btn{margin-bottom:14px}
+  .closing .tel{display:block;color:var(--muted);text-decoration:none;font-size:17px;margin-bottom:18px}
+  .closing .tel:hover{color:var(--ink)}
+  .closing p.small{color:var(--muted);font-size:14px;margin:0}
+
+  /* sticky phone CTA */
+  .bar{
+    position:fixed;inset-inline:0;bottom:0;z-index:20;
+    background:rgba(250,245,238,.96);
+    border-top:1px solid var(--line);
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));
+    display:flex;gap:10px;align-items:center;
+    backdrop-filter:blur(6px);
+  }
+  .bar .btn{flex:1;padding:15px 18px;font-size:17px}
+  body{padding-bottom:78px}
+  @media (min-width:820px){
+    .bar{display:none}
+    body{padding-bottom:0}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <strong>Print Store</strong>
+      <span>طباعة على الطلب</span>
+    </div>
+    <a class="tel" href="tel:01288367357">01288367357</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <h1>بنطبع التصميم أو الصورة اللي تبعتها على هودي وسويت شيرت ومجات وشنط قماش.</h1>
+      <p>اختار الحاجة اللي عايزها، ابعتلنا الصورة أو التصميم على واتساب، وإحنا نطبعهالك.</p>
+      <a class="btn" href="https://wa.me/201288367357?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20Print%20Store" target="_blank" rel="noopener">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01c-1.52 0-3.01-.41-4.3-1.18l-.31-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.35c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>
+        اطلب على واتساب
+      </a>
+    </div>
+
+    <div class="gallery">
+      <figure>
+        <img src="tote-dramatic.jpg" width="1080" height="1080" alt="شنطة قماش كريمي مطبوع عليها رسم بنت بقميص هودي ومكتوب عليه DRAMATIC" loading="eager">
+        <img src="tote-everything.jpg" width="1080" height="1080" alt="شنطة قماش مطبوع عليها جملة Everything happens for a reason بخط أحمر" loading="lazy">
+        <figcaption>نماذج من شغلنا: شنط قماش مطبوعة بتصميم العميل.</figcaption>
+      </figure>
+    </div>
+
+    <section aria-labelledby="prices-h">
+      <p class="eyebrow">الأسعار</p>
+      <h2 id="prices-h">أسعار الطباعة</h2>
+      <div class="prices">
+        <div class="price"><span class="name">هودي</span><span class="amount">650 <small>جنيه</small></span></div>
+        <div class="price"><span class="name">سويت شيرت</span><span class="amount">650 <small>جنيه</small></span></div>
+        <div class="price"><span class="name">مج عادي</span><span class="amount">90 <small>جنيه</small></span></div>
+        <div class="price">
+          <span class="name">مج سحري<span class="note">بيغيّر لونه مع المشروب السخن</span></span>
+          <span class="amount">110 <small>جنيه</small></span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="more-h">
+      <p class="eyebrow">بنطبع كمان</p>
+      <h2 id="more-h">حاجات تانية بالطلب</h2>
+      <ul class="chips">
+        <li>شنطة قماش</li>
+        <li>مجات ملونة</li>
+        <li>ميتال برنت</li>
+        <li>فوانيس رمضان سبليميشن</li>
+        <li>حاجات سبليميشن تانية</li>
+      </ul>
+      <p class="hint">ابعتلنا على واتساب ونقولك السعر.</p>
+    </section>
+
+    <section aria-labelledby="steps-h">
+      <p class="eyebrow">إزاي تطلب</p>
+      <h2 id="steps-h">الطلب في تلات خطوات</h2>
+      <ol class="steps">
+        <li>ابعت الصورة أو التصميم اللي عايز تطبعه على واتساب.</li>
+        <li>قول المقاس والكمية.</li>
+        <li>نأكد معاك التفاصيل قبل الطباعة.</li>
+      </ol>
+    </section>
+  </div>
+
+  <div class="closing">
+    <div class="wrap">
+      <a class="btn" href="https://wa.me/201288367357?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20Print%20Store" target="_blank" rel="noopener">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01c-1.52 0-3.01-.41-4.3-1.18l-.31-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.35c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>
+        اطلب على واتساب
+      </a>
+      <a class="tel" href="tel:01288367357">أو كلمنا: 01288367357</a>
+      <p class="small">الأسعار فوق اتأكدت في 13 ديسمبر 2026. الطلب والتأكيد على واتساب.</p>
+    </div>
+  </div>
+</main>
+
+<div class="bar">
+  <a class="btn" href="https://wa.me/201288367357?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20Print%20Store" target="_blank" rel="noopener">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01c-1.52 0-3.01-.41-4.3-1.18l-.31-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.35c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>
+    اطلب على واتساب
+  </a>
+</div>
+
+</body>
+</html>
